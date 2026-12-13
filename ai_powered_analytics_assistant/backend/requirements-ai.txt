@@ -1,0 +1,12 @@
+-r requirements.txt
+langchain==0.3.20
+langchain-groq==0.2.5
+langgraph==0.3.5
+langchain-community==0.3.19
+langchain-huggingface==0.1.2
+langchain-chroma==0.2.2
+chromadb==0.6.3
+sentence-transformers==3.4.1
+pypdf==5.3.1
+python-docx==1.1.2
+rank-bm25==0.2.2

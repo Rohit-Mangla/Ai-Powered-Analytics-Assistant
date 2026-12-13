@@ -1,0 +1,4 @@
+Auth.requireLogin();
+async function load(){const items=await apiRequest("/datasets");const s=document.querySelector("#dataset");s.innerHTML="";items.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.filename;s.append(o)});const history=await apiRequest("/chat/conversations");document.querySelector("#history").replaceChildren(...history.map(x=>{const p=document.createElement("p");p.textContent=`${x.title} (conversation ${x.id})`;return p}))}
+document.querySelector("#ask").onclick=async()=>{const question=document.querySelector("#question").value.trim(),dataset_id=Number(document.querySelector("#dataset").value);if(!question||!dataset_id)return alert("Select a dataset and enter a question");try{const r=await apiRequest("/chat/ask",{method:"POST",body:JSON.stringify({dataset_id,question})});document.querySelector("#answer").textContent=r.answer;await load()}catch(e){alert(e.message)}};
+load().catch(e=>alert(e.message));
